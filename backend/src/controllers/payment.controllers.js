@@ -214,6 +214,27 @@ class PaymentController {
             metadata: findPayment,
         }).send(res);
     }
+    async deletePaymentsAdmin(req, res) {
+        const { orderIds } = req.body;
+        if (!Array.isArray(orderIds) || orderIds.length === 0) {
+            throw new BadRequestError('Vui lòng chọn ít nhất một đơn hàng');
+        }
+
+        const uniqueOrderIds = [...new Set(orderIds)];
+        if (uniqueOrderIds.some((orderId) => !/^[a-f\d]{24}$/i.test(orderId))) {
+            throw new BadRequestError('Danh sách mã đơn hàng không hợp lệ');
+        }
+
+        const result = await paymentModel.deleteMany({ _id: { $in: uniqueOrderIds } });
+        if (result.deletedCount === 0) {
+            throw new NotFoundError('Không tìm thấy đơn hàng cần xóa');
+        }
+
+        return new OK({
+            message: 'Xóa đơn hàng thành công',
+            metadata: { deletedCount: result.deletedCount },
+        }).send(res);
+    }
     async getPaymentById(req, res) {
         const { orderId } = req.params;
         const findPayment = await paymentModel

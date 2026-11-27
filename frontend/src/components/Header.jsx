@@ -79,11 +79,9 @@ function Header() {
                 {/* LOGO */}
                 <Link to="/">
                     <div className="flex items-center gap-3 shrink-0">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-blue-500 text-xl font-bold text-white shadow">
-                            AT
-                        </div>
+                        <img className="h-14 w-14 rounded-lg object-contain" src="/book-logo.png" alt="Book'AnhTran" />
 
-                        <span className="text-2xl font-bold #44c591">Sales Shop</span>
+                        <span className="text-2xl font-bold #44c591">Book'AnhTran</span>
                     </div>
                 </Link>
 

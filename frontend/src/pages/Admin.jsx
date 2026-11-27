@@ -268,6 +268,26 @@ function Admin() {
         }
     };
 
+    const deleteOrders = async (ordersToDelete) => {
+        const orderIds = ordersToDelete.map((order) => order._id);
+        if (
+            orderIds.length === 0 ||
+            !window.confirm(`Xóa vĩnh viễn ${orderIds.length} đơn hàng đang hiển thị? Thao tác này không thể hoàn tác.`)
+        ) {
+            return;
+        }
+
+        setError('');
+        try {
+            const response = await apiClient.delete('/api/payment/admin/delete', { data: { orderIds } });
+            const { deletedCount } = metadataOf(response);
+            setOrders((current) => current.filter((order) => !orderIds.includes(order._id)));
+            flash(`Đã xóa ${deletedCount} đơn hàng.`);
+        } catch (deleteError) {
+            setError(deleteError.response?.data?.message || 'Xóa đơn hàng thất bại.');
+        }
+    };
+
     const logout = async () => {
         try {
             await requestLogout();
@@ -280,9 +300,9 @@ function Admin() {
         <div className="admin-shell">
             <aside className={`admin-sidebar ${sidebarOpen ? 'admin-sidebar--open' : ''}`}>
                 <Link className="admin-brand" to="/">
-                    <span className="admin-brand__mark">AT</span>
+                    <img className="admin-brand__mark" src="/book-logo.png" alt="Book'AnhTran" />
                     <span>
-                        <strong>Sales Shop</strong>
+                        <strong>Book'AnhTran</strong>
                         <small>BACK OFFICE</small>
                     </span>
                 </Link>
@@ -364,9 +384,7 @@ function Admin() {
                             {(section === 'products' || section === 'categories') && (
                                 <button
                                     className="admin-primary-button"
-                                    onClick={() =>
-                                        section === 'products' ? openProductForm() : openCategoryForm()
-                                    }
+                                    onClick={() => (section === 'products' ? openProductForm() : openCategoryForm())}
                                 >
                                     <Plus size={17} />
                                     {section === 'products' ? 'Thêm sản phẩm' : 'Thêm danh mục'}
@@ -430,6 +448,7 @@ function Admin() {
                                     search={search}
                                     setSearch={setSearch}
                                     onUpdate={updateOrderStatus}
+                                    onDelete={deleteOrders}
                                 />
                             )}
                         </>
@@ -596,10 +615,7 @@ function Admin() {
                 </Modal>
             )}
             {modal === 'category' && (
-                <Modal
-                    title={editingCategory ? 'Sửa danh mục' : 'Thêm danh mục'}
-                    onClose={() => setModal('')}
-                >
+                <Modal title={editingCategory ? 'Sửa danh mục' : 'Thêm danh mục'} onClose={() => setModal('')}>
                     <form className="admin-form" onSubmit={saveCategory}>
                         <label>
                             Tên danh mục
@@ -939,7 +955,7 @@ function CategoriesSection({ categories, products, onEdit, onDelete }) {
     );
 }
 
-function OrdersSection({ orders, search, setSearch, onUpdate }) {
+function OrdersSection({ orders, search, setSearch, onUpdate, onDelete }) {
     return (
         <section className="admin-panel admin-table-panel">
             <div className="admin-toolbar">
@@ -951,7 +967,18 @@ function OrdersSection({ orders, search, setSearch, onUpdate }) {
                         placeholder="Tìm khách hàng hoặc mã đơn..."
                     />
                 </div>
-                <span className="admin-result-count">{orders.length} đơn hàng</span>
+                <div className="admin-order-toolbar-actions">
+                    <span className="admin-result-count">{orders.length} đơn hàng</span>
+                    <button
+                        className="admin-danger-button"
+                        type="button"
+                        disabled={orders.length === 0}
+                        onClick={() => onDelete(orders)}
+                    >
+                        <Trash2 size={14} />
+                        Xóa đơn đang hiển thị
+                    </button>
+                </div>
             </div>
             <div className="admin-table-scroll">
                 <OrderTable orders={orders} onUpdate={onUpdate} />

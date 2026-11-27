@@ -42,6 +42,10 @@ function PaymentSuccessOrder() {
         }
     }, [clearCart, location.pathname, location.search, navigate, payment]);
 
+    const orderedProducts = (payment?.products || []).filter(
+        (item) => item.productId && typeof item.productId === 'object' && item.productId._id,
+    );
+
     const content = !payment ? (
         <section className="rounded-lg border border-[#e5e7eb] bg-white px-6 py-16 text-center shadow-sm">
             <p className={error ? 'text-red-600' : 'text-[#68736d]'}>{error || 'Đang tải thông tin đơn hàng...'}</p>
@@ -91,8 +95,11 @@ function PaymentSuccessOrder() {
                             <Package size={20} /> Sản Phẩm Đã Đặt
                         </h2>
                         <div className="space-y-4">
-                            {(payment.products || []).map((item) => {
-                                const product = item.productId || {};
+                            {orderedProducts.length === 0 && (
+                                <p className="text-sm text-[#687078]">Không còn sản phẩm khả dụng trong đơn hàng này.</p>
+                            )}
+                            {orderedProducts.map((item) => {
+                                const product = item.productId;
                                 const price = Number(product.priceProduct) || 0;
                                 const discount = Number(product.discountProduct) || 0;
                                 const discountedPrice = price * (1 - discount / 100);

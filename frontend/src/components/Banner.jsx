@@ -73,33 +73,38 @@ function Banner() {
     };
 
     return (
-        <div className="relative w-full max-w-[1920px] mx-auto overflow-hidden group">
-            <Slider {...settings}>
-                {banners.map((item, index) => (
-                    <div key={index} className="relative outline-none">
-                        {/* Hình ảnh banner */}
-                        <div className="relative h-[400px] sm:h-[500px] md:h-[600px] w-full">
-                            <img className="w-full h-full object-cover object-center" src={item.url} alt={item.title} />
-                            {/* Lớp phủ Gradient giúp nổi bật văn bản */}
-                            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
-                        </div>
+        <div className="px-3 py-3 sm:px-5 sm:py-5 lg:px-8 lg:py-6">
+            <div className="relative mx-auto w-full max-w-[1440px] overflow-hidden rounded-2xl shadow-lg sm:rounded-3xl group">
+                <Slider {...settings}>
+                    {banners.map((item, index) => (
+                        <div key={index} className="relative outline-none">
+                            <div className="relative h-[240px] w-full sm:h-[320px] md:h-[400px]">
+                                <img
+                                    className="w-full h-full object-cover object-center"
+                                    src={item.url}
+                                    alt={item.title}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+                            </div>
 
-                        {/* Nội dung Banner */}
-                        <div className="absolute inset-0 flex flex-col justify-center items-start px-8 sm:px-16 md:px-24 text-white max-w-2xl">
-                            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4 animate-fade-in drop-shadow-md">
-                                {item.title}
-                            </h2>
-                            <p className="text-base sm:text-lg text-gray-200 mb-6 drop-shadow">{item.subtitle}</p>
-                            <a
-                                href={item.link}
-                                className="inline-block bg-white text-black font-semibold px-6 py-3 rounded-full hover:bg-gray-200 hover:scale-105 active:scale-95 transition-all shadow-lg"
-                            >
-                                {item.ctaText}
-                            </a>
+                            <div className="absolute inset-0 flex max-w-2xl flex-col items-start justify-center px-6 text-white sm:px-12 md:px-20">
+                                <h2 className="mb-3 text-2xl font-bold tracking-tight drop-shadow-md sm:mb-4 sm:text-4xl md:text-5xl">
+                                    {item.title}
+                                </h2>
+                                <p className="mb-4 text-sm text-gray-200 drop-shadow sm:mb-6 sm:text-base md:text-lg">
+                                    {item.subtitle}
+                                </p>
+                                <a
+                                    href={item.link}
+                                    className="inline-block rounded-full bg-white px-5 py-2.5 font-semibold text-black shadow-lg transition-all hover:scale-105 hover:bg-gray-200 active:scale-95 sm:px-6 sm:py-3"
+                                >
+                                    {item.ctaText}
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                ))}
-            </Slider>
+                    ))}
+                </Slider>
+            </div>
         </div>
     );
 }

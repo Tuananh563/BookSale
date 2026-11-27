@@ -106,7 +106,11 @@ function Homepage() {
                         type="button"
                         onClick={() => handleSelectCategory(null)}
                     >
-                        <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Tất cả sản phẩm" />
+                        <img
+                            className="category-item__all-image"
+                            src="/all-products-categories.png"
+                            alt="Tất cả sản phẩm"
+                        />
                         <span>Tất cả sản phẩm</span>
                     </button>
                     {dataCategory.map((item) => (

@@ -15,5 +15,6 @@ router.get('/order/:orderId', authUser, asyncHandler(paymentController.getPaymen
 
 router.get('/admin/list', authAdmin, asyncHandler(paymentController.getPaymentsAdmin));
 router.put('/admin/update/:orderId', authAdmin, asyncHandler(paymentController.updatePayment));
+router.delete('/admin/delete', authAdmin, asyncHandler(paymentController.deletePaymentsAdmin));
 
 module.exports = router;
