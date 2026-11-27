@@ -13,7 +13,7 @@ const router = require('./router/index.router');
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+app.use(cors({ origin: ['http://localhost:5173', 'https://book-sale-tau.vercel.app'], credentials: true }));
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
